@@ -1,0 +1,72 @@
+#include <stdlib.h>
+#include <stdio.h>
+#include <unistd.h>
+
+typedef struct t_stack
+{
+    int *stack_a;
+    int *stack_b;
+    int size_a;
+    int size_b;
+    int size_total;
+    int top_a;
+    int top_b;
+
+}t_stack;
+//----------------------------------------------------------------
+void reset_stack_var(t_stack *r)// Ici nous allons recet chaque element de la stack avec une valeur.//2
+{
+    r->size_a = 0;
+    r->size_b = 0;
+    r->size_total = 0;
+    r->top_a = -1;
+    r->top_b = -1;
+}
+//----------------------------------------------------------------
+int verify_stack(int ac, char **av, t_stack *stack) //1
+{
+    int count;
+
+    count = 1;
+    reset_stack_var(stack);// on envois la stack a reset.
+
+    return 0;
+}
+//-----------------------------------------------------------
+
+ void sa(int * stackA) //swap A
+{ 
+    int temp = stackA[0];
+    stackA[0] = stackA[1];
+    stackA[1] = temp;
+}
+
+int main(int argc, char **argv)
+{
+    t_stack var; //on creer une structure stack ou on mettra toute nos variables utile.
+ /*    if (argc < 2) //on va verifier le nombre de caractere dans mon terminal 
+    {
+        printf("%s : <error>\n", argv[0]);
+    }
+    if(verify_stack(argc,argv,&var) == 0) //On va verifier tout les elements de la stack.
+    {
+        printf("%s : <error2>\n", argv[0]);
+    } */
+
+    for (int i = 1; i < argc; i++)
+        printf("%s\n", argv[i]);
+
+    int *stackA; 
+    int *stackB; 
+
+    stackA = (int *)malloc(sizeof(int) * (argc - 1));
+    stackB = (int *)malloc(sizeof(int) * (argc - 1));
+
+    stackA[0] = 1;
+    stackA[1] = 5;
+    stackA[2] = 2;
+    stackA[3] = 36;
+    stackA[4] = 7;
+
+   
+}
